@@ -1,0 +1,33 @@
+编号	非终结符名	中文含义
+1	ConstValue	常量值
+2	Operation	运算表达式
+3	Declaration_value	声明赋值（声明+初始值）
+4	Assign	赋值语句
+5	Assigns	多个赋值语句
+6	VarType	变量类型
+7	Next_small	子句后继（小语句块）
+8	Next	后续语句
+9	Declaration	声明语句
+10	Bool_express	布尔表达式
+11	M	回填标记 M（中间代码）
+12	Control	控制语句（如if/while）
+13	N	回填标记 N（中间代码）
+14	Ternary	三目运算表达式
+15	ArrayDimensions	数组维度
+16	Operation_compare	比较运算
+17	Thunk	推迟执行块（或空产生式）
+18	Printf	输出语句（printf）
+19	Formats	输出格式列表
+20	Format	单个格式项
+21	Sentences	多条语句
+22	Sentence	单条语句
+23	Scanf	输入语句（scanf）
+24	Ids	多个标识符
+25	Id	单个标识符
+26	Structdeclarations	结构体声明块
+27	Element	成员变量（结构体成员）
+28	Structdeclaration	单个结构体声明
+29	Main	主函数
+30	V	表达式临时变量（辅助）
+31	Struct	结构体定义
+32	S	程序起始符（Start）

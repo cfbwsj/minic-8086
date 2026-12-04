@@ -1,0 +1,59 @@
+E -> Sentences
+Sentences -> Sentence Sentences
+Sentences -> $
+Sentence -> Ifs
+Sentence -> Elses
+Sentence -> Fors
+Sentence -> Repeats
+Repeats -> do { Sentences } while ( Condition ) ;
+Sentence -> Assigs ;
+Sentence -> Declaration
+Sentence -> return NUM ;
+Sentence -> Printf
+Sentence -> { Sentences }
+Declaration -> int identifier As ;
+Declaration -> float identifier As ;
+Declaration -> char identifier As ;
+Declaration -> int36 identifier As ;
+As -> $
+As -> , identifier As
+As -> = Nape SAs
+SAs -> , identifier As
+SAs -> $
+NUM -> <int>
+NUM -> <float>
+NUM -> <int36>
+Operation -> *
+Operation -> /
+Operation -> +
+Operation -> %
+Operation -> -
+Operation' -> ++
+Operation' -> --
+Relation -> <
+Relation -> <=
+Relation -> >
+Relation -> >=
+Relation -> !=
+Relation -> ==
+Printf -> printf ( " Contains " , Expression ) ;
+Contains -> Contain Contains
+Contains -> $
+Contain -> %d
+Contain -> %f
+Contain -> %c
+Ifs -> if ( Condition )
+Elses -> else Sentence
+Fors -> for ( Declaration Condition ; Assigs )
+Whilea -> while ( Condition ) { Sentences }
+Condition -> Expression Relation Expression
+Expression -> Nape
+Nape -> Factor Nape'
+Nape' -> Operation Factor
+Nape' -> $
+Factor -> identifier
+Factor -> NUM
+Assigs -> identifier Assigs'
+Assigs' -> Operation'
+Assigs' -> = Assig
+Assig -> Nape

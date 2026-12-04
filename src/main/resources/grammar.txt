@@ -1,0 +1,127 @@
+E -> S
+S -> Q
+S -> V
+Q -> Macro
+V -> Union
+V -> Main
+V -> Struct
+V -> $
+Macro -> # include < <string> > S
+Main -> void main ( ) { Sentences } V
+Union -> union identifier { Sentences } ; V
+Struct -> struct identifier { Structdeclarations } ; V
+# 只用于三元判断 其他别用
+Thunk -> identifier ArrayDimensions
+Thunk -> ConstValue
+
+#操作符
+AddOp -> +
+AddOp -> -
+MulOp -> *
+MulOp -> /
+MulOp -> %
+
+
+#宏标志
+
+
+# 语句
+Structdeclarations -> Declaration Structdeclarations
+Structdeclarations -> $
+Sentences -> Sentence Sentences
+Sentences -> $
+Sentence -> Control
+Sentence -> Declaration
+Sentence -> return ConstValue ;
+Sentence -> { Sentences }
+Sentence -> Printf
+Sentence -> Assigns ;
+Sentence -> Scanf
+Scanf -> scanf ( <string> , Ids ) ;
+Ids -> Id
+Ids -> Ids , Id
+Id -> & identifier ArrayDimensions
+# 声明语句
+Declaration -> identifier Structdeclaration ;
+Declaration -> VarType Next ;
+Next -> identifier , Next
+Next -> identifier = Declaration_value Next_small
+Next -> identifier ArrayDimensions
+Structdeclaration -> identifier ArrayDimensions = Declaration_value
+ArrayDimensions -> ArrayDimensions [ <int> ]
+ArrayDimensions -> $
+Next_small -> , Next
+Next_small -> $
+# 声明的变量类型
+VarType -> int
+VarType -> float
+VarType -> char
+VarType -> int36
+VarType -> string
+VarType -> double
+VarType -> char*
+# 输出语句
+Printf -> printf ( <string> , Formats ) ;
+Printf -> printf ( <string> ) ;
+Formats -> Format
+Formats -> Formats , Format
+Format -> Declaration_value
+# 控制语句
+Control -> if ( Bool_express ) M Sentence
+Control -> if ( Bool_express ) M Sentence N else M Sentence
+
+Control -> while ( M Bool_express ) M Sentence N
+Control -> do M Sentence N while ( M Bool_express )
+Control -> for ( Declaration M Bool_express ; M Assigns N ) M Sentence N
+
+#赋值
+Assigns -> identifier ArrayDimensions Assign
+Assigns -> identifier ArrayDimensions = Declaration_value
+Assigns -> identifier += identifier . identifier [ identifier ]
+Assigns -> $
+Assign -> ++
+Assign -> --
+N -> $
+
+# 用于给变量赋值
+Declaration_value -> Sum
+Sum -> Sum AddOp Product
+Sum -> Product
+Product -> Product MulOp Unary
+Product -> Unary
+Unary -> - Unary
+Unary -> Primary
+Primary -> ( Declaration_value )
+Primary -> identifier ArrayDimensions
+Primary -> identifier ArrayDimensions . identifier ArrayDimensions
+Primary -> ConstValue
+Primary -> { Element }
+Element -> Declaration_value , Element
+Element -> Declaration_value
+Declaration_value -> Ternary
+# 常量
+ConstValue -> <int>
+ConstValue -> <float>
+ConstValue -> <int36>
+ConstValue -> <string>
+ConstValue -> <char>
+# 布尔运算
+Bool_express -> Bool_express || M BoolAnd
+Bool_express -> BoolAnd
+BoolAnd -> BoolAnd && M BoolNot
+BoolAnd -> BoolNot
+BoolNot -> ! BoolNot
+BoolNot -> ( Bool_express )
+BoolNot -> BoolAtom Operation_compare BoolAtom
+BoolNot -> BoolAtom
+BoolAtom -> Sum
+M -> $
+# 比较运算符
+Operation_compare -> ==
+Operation_compare -> !=
+Operation_compare -> >
+Operation_compare -> <
+Operation_compare -> >=
+Operation_compare -> <=
+# 三元式
+Ternary -> Bool_express ? M Thunk N : M Thunk
